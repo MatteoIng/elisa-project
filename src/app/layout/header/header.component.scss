@@ -1,0 +1,89 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 2rem;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(90deg, #f48fb1, #c2185b) 1;
+  box-shadow: 0 4px 18px rgba(194, 24, 91, 0.1);
+}
+
+.logo { order: 2; }
+nav { order: 1; }
+
+.cat-track {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cat {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 2rem;
+  height: 1.6rem;
+  animation: cat-walk 20s linear infinite;
+}
+.cat-body {
+  display: inline-block;
+  font-size: 1.6rem;
+  line-height: 1;
+  transform: scaleX(-1);
+  animation: cat-flip 20s steps(1) infinite, cat-bob 0.5s ease-in-out infinite alternate;
+}
+@keyframes cat-walk {
+  0%, 100% { left: 0; }
+  50%      { left: calc(100% - 2rem); }
+}
+@keyframes cat-flip {
+  0%   { transform: scaleX(-1); }
+  50%  { transform: scaleX(1); }
+}
+@keyframes cat-bob {
+  from { margin-top: 0; }
+  to   { margin-top: -3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cat, .cat-body { animation: none; }
+}
+
+.logo img {
+  display: block;
+  height: 60px;
+  width: auto;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+.logo:hover img { transform: scale(1.05); }
+
+nav {
+  display: flex;
+  gap: 0.4rem;
+
+  a {
+    color: #444;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    transition: background 0.2s, color 0.2s;
+
+    &:hover { background: #fce4ec; color: #c2185b; }
+    &.active {
+      background: linear-gradient(135deg, #f48fb1, #c2185b);
+      color: #fff;
+    }
+  }
+}
+
+@media (max-width: 500px) {
+  .header { padding: 0.5rem 1rem; }
+  nav a { padding: 0.4rem 0.7rem; }
+}

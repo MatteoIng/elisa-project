@@ -1,0 +1,65 @@
+<form class="form" #f="ngForm" (ngSubmit)="onSubmit()">
+  <h3>Lascia una recensione</h3>
+
+  @if (!configured) {
+    <p class="warn">Invio recensioni non ancora attivo.</p>
+  }
+
+  @if (!category()) {
+    <label>
+      Su cosa vuoi scrivere?
+      <select name="category" [(ngModel)]="chosenCategory">
+        <option value="unghie">Unghie</option>
+        <option value="borse">Borse</option>
+      </select>
+    </label>
+  }
+
+  <label>
+    Nome
+    <input name="name" [(ngModel)]="name" maxlength="60" />
+  </label>
+
+  <div class="stars" role="radiogroup" aria-label="Voto">
+    @for (s of stars; track s) {
+      <span class="star" [style.--p]="fill(s) + '%'">
+        ★
+        <button type="button" class="half l" (click)="rating = s - 0.5" [attr.aria-label]="(s - 0.5) + ' stelle'"></button>
+        <button type="button" class="half r" (click)="rating = s" [attr.aria-label]="s + ' stelle'"></button>
+      </span>
+    }
+  </div>
+
+  <label>
+    Recensione
+    <textarea name="text" [(ngModel)]="text" rows="4" maxlength="200"></textarea>
+  </label>
+
+  @if (name.length >= 60) {
+    <p class="err">Hai raggiunto la lunghezza massima del nome (60 caratteri).</p>
+  }
+  @if (text.length >= 200) {
+    <p class="err">Hai raggiunto la lunghezza massima della recensione (200 caratteri).</p>
+  } @else if (text.length > 0) {
+    <small class="count">{{ text.length }}/200</small>
+  }
+
+  @if (showEmpty() && emptyFields().length) {
+    <p class="err">Compila tutti i campi: {{ emptyFields().join(', ') }} non può essere vuoto.</p>
+  }
+
+  @if (badChars()) {
+    <p class="err">Caratteri non consentiti: {{ badChars() }} — rimuovili per poter inviare.</p>
+  }
+
+  <button class="send" type="submit" [disabled]="!configured || status() === 'sending' || !!badChars()">
+    {{ status() === 'sending' ? 'Invio...' : 'Invia recensione' }}
+  </button>
+
+  @if (status() === 'ok') {
+    <p class="ok">Grazie per la tua recensione!</p>
+  }
+  @if (status() === 'error') {
+    <p class="err">Errore nell'invio, riprova più tardi.</p>
+  }
+</form>

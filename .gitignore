@@ -11,7 +11,8 @@
 # Segreti / variabili d'ambiente
 .env
 .env.*
-src/environments/environment.local.ts
+!.env.example
+src/environments/environment.ts
 
 # IDE
 /.idea
