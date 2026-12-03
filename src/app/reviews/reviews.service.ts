@@ -14,7 +14,7 @@ export interface Review {
 }
 
 const TABLE = 'Recensioni';
-/** Bucket Supabase (pubblico) dove vengono caricate le foto delle recensioni. */
+/** Bucket Supabase (privato, accesso via signed URL) dove vengono caricate le foto delle recensioni. */
 const BUCKET = 'recensioni';
 export const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
 const ALLOWED_TYPES: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
@@ -60,14 +60,30 @@ export class ReviewsService {
 
   readonly configured = true;
 
-  /** Carica la foto sul bucket e restituisce l'URL pubblico. */
+  /** Carica la foto sul bucket e restituisce il path del file. */
   private async uploadPhoto(file: File): Promise<string> {
     const ext = ALLOWED_TYPES[file.type];
     if (!ext || file.size > MAX_PHOTO_BYTES) throw new Error('Foto non valida');
     const path = `${crypto.randomUUID()}.${ext}`;
     const { error } = await this.supabase.storage.from(BUCKET).upload(path, file, { contentType: file.type });
     if (error) throw error;
-    return this.supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+    return path;
+  }
+
+  /** Estrae il path nel bucket (supporta anche i vecchi URL pubblici salvati). */
+  private toPath(value: string): string {
+    const m = value.match(/\/recensioni\/([^?]+)/);
+    return m ? decodeURIComponent(m[1]) : value;
+  }
+
+  /** Mappa path -> signed URL (1 ora). */
+  private async signUrls(values: string[]): Promise<Map<string, string>> {
+    const result = new Map<string, string>();
+    const paths = [...new Set(values.map(v => this.toPath(v)))];
+    if (!paths.length) return result;
+    const { data } = await this.supabase.storage.from(BUCKET).createSignedUrls(paths, 3600);
+    for (const d of data ?? []) if (d.path && d.signedUrl) result.set(d.path, d.signedUrl);
+    return result;
   }
 
   send(review: Review, photo?: File | null): Observable<unknown> {
@@ -98,9 +114,11 @@ export class ReviewsService {
   list(category?: ReviewCategory): Observable<Review[]> {
     let query = this.supabase.from(TABLE).select('*').order('created_at', { ascending: false });
     if (category) query = query.ilike('tipologia', category);
-    return from(query.then(({ data, error }) => {
+    return from(query.then(async ({ data, error }) => {
       if (error) throw error;
-      return data ?? [];
+      const rows = data ?? [];
+      const signed = await this.signUrls(rows.map(r => r.foto_url).filter(Boolean));
+      return rows.map(r => ({ ...r, foto_url: r.foto_url ? signed.get(this.toPath(r.foto_url)) ?? null : null }));
     })).pipe(
       map(rows =>
         rows.map(r => ({
