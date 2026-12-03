@@ -1,6 +1,6 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Review, ReviewCategory, ReviewsService, forbiddenChars } from './reviews.service';
+import { MAX_PHOTO_BYTES, Review, ReviewCategory, ReviewsService, compressImage, forbiddenChars } from './reviews.service';
 
 @Component({
   selector: 'app-review-form',
@@ -21,6 +21,30 @@ export class ReviewFormComponent {
   rating = 5;
   text = '';
   chosenCategory: ReviewCategory = 'unghie';
+
+  photo: File | null = null;
+  photoError = signal('');
+
+  async onPhoto(ev: Event) {
+    const input = ev.target as HTMLInputElement;
+    const file = input.files?.[0] ?? null;
+    this.photoError.set('');
+    this.photo = null;
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      this.photoError.set('Il file scelto non è un\'immagine.');
+      input.value = '';
+      return;
+    }
+    try {
+      const compressed = await compressImage(file);
+      if (compressed.size > MAX_PHOTO_BYTES) throw new Error('too big');
+      this.photo = compressed;
+    } catch {
+      this.photoError.set('Impossibile elaborare la foto, prova con un\'altra immagine (JPG o PNG).');
+      input.value = '';
+    }
+  }
 
   status = signal<'idle' | 'sending' | 'ok' | 'error'>('idle');
 
@@ -61,12 +85,13 @@ export class ReviewFormComponent {
       category: this.category() ?? this.chosenCategory
     };
     this.status.set('sending');
-    this.service.send(review).subscribe({
+    this.service.send(review, this.photo).subscribe({
       next: () => {
         this.status.set('ok');
         this.name = '';
         this.text = '';
         this.rating = 5;
+        this.photo = null;
       },
       error: () => this.status.set('error')
     });

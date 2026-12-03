@@ -9,6 +9,21 @@
   border-radius: 16px;
   background: #fff;
   text-align: left;
+  animation: form-wobble 1s ease-in-out .3s 1 both;
+}
+
+@keyframes form-wobble {
+  0%   { transform: rotate(0); }
+  15%  { transform: rotate(-4deg); }
+  30%  { transform: rotate(3.5deg); }
+  45%  { transform: rotate(-2.5deg); }
+  60%  { transform: rotate(1.5deg); }
+  75%  { transform: rotate(-.7deg); }
+  100% { transform: rotate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form { animation: none; }
 }
 
 h3 { margin: 0; }
@@ -68,3 +83,24 @@ input, select, textarea {
 .err { color: #c62828; margin: 0; }
 
 .count { display: block; text-align: right; color: #888; margin-top: -.3rem; }
+
+.photo-actions {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+
+.photo-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+
+  button {
+    padding: .5rem .9rem;
+    border: 1px solid #f0dfe4;
+    border-radius: 999px;
+    background: #fce4ec;
+    color: #c2185b;
+    cursor: pointer;
+  }
+}

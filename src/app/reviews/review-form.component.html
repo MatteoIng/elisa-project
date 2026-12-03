@@ -35,6 +35,22 @@
     <textarea name="text" [(ngModel)]="text" rows="4" maxlength="200"></textarea>
   </label>
 
+  <div class="photo-actions">
+    <span>Foto (facoltativa)</span>
+    <div class="photo-buttons">
+      <button type="button" (click)="gallery.click()">Scegli dalla galleria</button>
+      <button type="button" (click)="camera.click()">📷 Scatta una foto</button>
+    </div>
+    <input #gallery hidden type="file" name="photo" accept="image/jpeg,image/png,image/webp" (change)="onPhoto($event)" />
+    <input #camera hidden type="file" name="photoCamera" accept="image/*" capture="environment" (change)="onPhoto($event)" />
+    @if (photo) {
+      <small class="count">Selezionata: {{ photo.name }}</small>
+    }
+  </div>
+  @if (photoError()) {
+    <p class="err">{{ photoError() }}</p>
+  }
+
   @if (name.length >= 60) {
     <p class="err">Hai raggiunto la lunghezza massima del nome (60 caratteri).</p>
   }

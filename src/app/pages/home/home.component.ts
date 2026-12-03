@@ -13,6 +13,7 @@ import { ReviewListComponent } from '../../reviews/review-list.component';
     </section>
     <section class="grid">
       <ng-template #cardTpl let-c>
+        <div class="card-wrap">
         <a class="item" [routerLink]="c.link">
           <div class="img" [style.background-image]="c.image ? 'url(' + c.image + ')' : null"></div>
           <div class="body">
@@ -20,6 +21,7 @@ import { ReviewListComponent } from '../../reviews/review-list.component';
             <p>{{ c.description }}</p>
           </div>
         </a>
+        </div>
       </ng-template>
       <div class="cell"><ng-container *ngTemplateOutlet="cardTpl; context: { $implicit: showcase[0] }" /></div>
       <div class="cell"><app-review-list /></div>
@@ -35,7 +37,10 @@ import { ReviewListComponent } from '../../reviews/review-list.component';
     app-review-list, app-review-form { display: block; }
     app-review-list ::ng-deep .list, app-review-form ::ng-deep .form { margin: 0; max-width: none; }
     @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
-    .item { display: block; color: inherit; text-decoration: none; cursor: pointer; background: #fff; border: 1px solid #f0dfe4; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(194,24,91,.08); transition: transform .2s; }
+    .card-wrap { position: relative; animation: card-in .7s ease-out both; }
+    .card-wrap::before { content: ''; position: absolute; inset: 0; background: rgba(194,24,91,.18); border-radius: 16px; transform: rotate(3deg); box-shadow: 0 8px 20px rgba(0,0,0,.15); }
+    @keyframes card-in { from { opacity: 0; transform: rotate(-6deg) translateY(20px); } to { opacity: 1; transform: rotate(0) translateY(0); } }
+    .item { position: relative; display: block; color: inherit; text-decoration: none; cursor: pointer; background: #fff; border: 1px solid #f0dfe4; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(194,24,91,.08); transition: transform .2s; }
     .item:hover { transform: translateY(-4px); }
     .img { height: 220px; background: linear-gradient(135deg, #f8bbd0, #fce4ec) center / cover no-repeat; }
     .body { padding: 1.1rem 1.2rem 1.4rem; text-align: left; }
