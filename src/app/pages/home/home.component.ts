@@ -43,7 +43,7 @@ import { pickRandomBag } from '../bags/bags.catalog';
     @keyframes card-in { from { opacity: 0; transform: rotate(-6deg) translateY(20px); } to { opacity: 1; transform: rotate(0) translateY(0); } }
     .item { position: relative; display: block; color: inherit; text-decoration: none; cursor: pointer; background: #fff; border: 1px solid #f0dfe4; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(194,24,91,.08); transition: transform .2s; }
     .item:hover { transform: translateY(-4px); }
-    .img { height: 280px; background: linear-gradient(135deg, #f8bbd0, #fce4ec) center / cover no-repeat; }
+    .img { height: 440px; background: linear-gradient(135deg, #f8bbd0, #fce4ec) center / cover no-repeat; }
     .body { padding: 1.1rem 1.2rem 1.4rem; text-align: left; }
     .body h3 { margin: 0 0 .4rem; color: #c2185b; }
     .body p { margin: 0; color: #555; line-height: 1.5; }
