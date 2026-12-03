@@ -29,6 +29,11 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}",
+                "input": "src/imaggini/borse-catalogo",
+                "output": "borse"
               }
             ],
             "styles": [
@@ -88,6 +93,11 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}",
+                "input": "src/imaggini/borse-catalogo",
+                "output": "borse"
               }
             ],
             "styles": [

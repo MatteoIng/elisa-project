@@ -3,6 +3,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ReviewFormComponent } from '../../reviews/review-form.component';
 import { ReviewListComponent } from '../../reviews/review-list.component';
+import { pickRandomBag } from '../bags/bags.catalog';
 
 @Component({
   selector: 'app-home',
@@ -15,7 +16,7 @@ import { ReviewListComponent } from '../../reviews/review-list.component';
       <ng-template #cardTpl let-c>
         <div class="card-wrap">
         <a class="item" [routerLink]="c.link">
-          <div class="img" [style.background-image]="c.image ? 'url(' + c.image + ')' : null"></div>
+          <div class="img" [style.background-image]="c.image ? 'url(\&quot;' + c.image + '\&quot;)' : null"></div>
           <div class="body">
             <h3>{{ c.title }}</h3>
             <p>{{ c.description }}</p>
@@ -42,17 +43,19 @@ import { ReviewListComponent } from '../../reviews/review-list.component';
     @keyframes card-in { from { opacity: 0; transform: rotate(-6deg) translateY(20px); } to { opacity: 1; transform: rotate(0) translateY(0); } }
     .item { position: relative; display: block; color: inherit; text-decoration: none; cursor: pointer; background: #fff; border: 1px solid #f0dfe4; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(194,24,91,.08); transition: transform .2s; }
     .item:hover { transform: translateY(-4px); }
-    .img { height: 220px; background: linear-gradient(135deg, #f8bbd0, #fce4ec) center / cover no-repeat; }
+    .img { height: 280px; background: linear-gradient(135deg, #f8bbd0, #fce4ec) center / cover no-repeat; }
     .body { padding: 1.1rem 1.2rem 1.4rem; text-align: left; }
     .body h3 { margin: 0 0 .4rem; color: #c2185b; }
     .body p { margin: 0; color: #555; line-height: 1.5; }
   `
 })
 export class HomeComponent {
+  private readonly randomBag = pickRandomBag();
+
   // Card di esempio: sostituisci titolo, descrizione e immagine (file in /public, es. '/card1.jpg').
   showcase = [
     { title: 'Titolo card 1', description: 'Descrizione di esempio della prima card.', image: '', link: '/unghie' },
-    { title: 'Titolo card 2', description: 'Descrizione di esempio della seconda card.', image: '', link: '/borse' }
+    { title: this.randomBag.modelTitle, description: this.randomBag.modelDescription, image: this.randomBag.src, link: '/borse' }
   ];
 
   // Sfondo della sezione "Benvenuta da Elisa": colore, gradiente o immagine.

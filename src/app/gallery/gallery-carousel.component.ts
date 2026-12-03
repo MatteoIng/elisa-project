@@ -23,7 +23,7 @@ export interface GalleryItem {
                   [style.z-index]="100 - abs(offset(i))"
                   [style.visibility]="abs(offset(i)) > 3 ? 'hidden' : 'visible'"
                   (click)="index.set(i)">
-            <div class="img" [style.background-image]="it.src ? 'url(' + it.src + ')' : null">
+            <div class="img" [style.background-image]="it.src ? 'url(\&quot;' + it.src + '\&quot;)' : null">
               @if (!it.src) { <span>Lavoro {{ i + 1 }}</span> }
             </div>
             @if (it.title) { <figcaption>{{ it.title }}</figcaption> }
