@@ -56,7 +56,8 @@ export async function compressImage(file: File, maxSide = 1600): Promise<File> {
 
 @Injectable({ providedIn: 'root' })
 export class ReviewsService {
-  private supabase = inject(SupabaseService).client;
+  private supabaseService = inject(SupabaseService);
+  private supabase = this.supabaseService.client;
 
   readonly configured = true;
 
@@ -97,6 +98,7 @@ export class ReviewsService {
     if (!name || !text || forbiddenChars(name + text).length) return throwError(() => new Error('Campi non validi'));
     return from(
       (async () => {
+        await this.supabaseService.ensureSession();
         const foto_url = photo ? await this.uploadPhoto(photo) : null;
         const { error } = await this.supabase.from(TABLE).insert({
           tipologia: category.charAt(0).toUpperCase() + category.slice(1),
@@ -112,14 +114,16 @@ export class ReviewsService {
   }
 
   list(category?: ReviewCategory): Observable<Review[]> {
-    let query = this.supabase.from(TABLE).select('*').order('created_at', { ascending: false });
-    if (category) query = query.ilike('tipologia', category);
-    return from(query.then(async ({ data, error }) => {
+    return from((async () => {
+      await this.supabaseService.ensureSession();
+      let query = this.supabase.from(TABLE).select('*').order('created_at', { ascending: false });
+      if (category) query = query.ilike('tipologia', category);
+      const { data, error } = await query;
       if (error) throw error;
       const rows = data ?? [];
       const signed = await this.signUrls(rows.map(r => r.foto_url).filter(Boolean));
       return rows.map(r => ({ ...r, foto_url: r.foto_url ? signed.get(this.toPath(r.foto_url)) ?? null : null }));
-    })).pipe(
+    })()).pipe(
       map(rows =>
         rows.map(r => ({
           name: r.nome_utente,

@@ -14,9 +14,9 @@ if (fs.existsSync(envFile)) {
   }
 }
 
-const { SUPABASE_URL, SUPABASE_KEY } = process.env;
-if (!SUPABASE_URL || !SUPABASE_KEY) {
-  console.error('Errore: SUPABASE_URL e SUPABASE_KEY non sono definite (usa .env in locale o le Environment Variables su Vercel).');
+const { SUPABASE_URL, SUPABASE_KEY, HCAPTCHA_SITE_KEY } = process.env;
+if (!SUPABASE_URL || !SUPABASE_KEY || !HCAPTCHA_SITE_KEY) {
+  console.error('Errore: SUPABASE_URL, SUPABASE_KEY e HCAPTCHA_SITE_KEY non sono definite (usa .env in locale o le Environment Variables su Vercel).');
   process.exit(1);
 }
 if (/service_role|secret/i.test(SUPABASE_KEY) || SUPABASE_KEY.startsWith('sb_secret_')) {
@@ -31,7 +31,8 @@ fs.writeFileSync(
   `// FILE GENERATO da set-env.js \u2014 non modificare e non committare.
 export const environment = {
   supabaseUrl: ${JSON.stringify(SUPABASE_URL)},
-  supabaseKey: ${JSON.stringify(SUPABASE_KEY)}
+  supabaseKey: ${JSON.stringify(SUPABASE_KEY)},
+  hcaptchaSiteKey: ${JSON.stringify(HCAPTCHA_SITE_KEY)}
 };
 `
 );
