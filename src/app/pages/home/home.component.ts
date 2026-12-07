@@ -51,7 +51,7 @@ import { pickRandomDecoration } from '../decorations/decorations.catalog';
   `,
   styles: `
     .hero { position: relative; text-align: center; padding: 3.6rem 1rem 3.8rem; color: #fff5f7; overflow: hidden; box-shadow: 0 10px 28px rgba(24,15,19,.2); }
-    .hero::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 100%, rgba(244,143,177,.2), transparent 68%); }
+    .hero::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: var(--festive-pattern-dark), radial-gradient(ellipse at 50% 100%, rgba(244,143,177,.2), transparent 68%); }
     .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--gold-line); }
     .hero-inner { position: relative; max-width: 780px; margin: 0 auto; }
     .eyebrow { display: inline-block; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; color: #e8c39e; margin-bottom: .6rem; font-weight: 600; }

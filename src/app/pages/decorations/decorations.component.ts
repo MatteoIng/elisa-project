@@ -68,7 +68,7 @@ import { buildDecorationCatalog } from './decorations.catalog';
   `,
   styles: `
     .page { max-width: 1500px; margin: 0 auto; padding: 2.5rem 1rem 3rem; }
-    .hero { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; gap: 1.6rem; padding: 1.9rem 2rem; border-radius: 22px; margin-bottom: 1.8rem; background: var(--velvet-grad); border: 1px solid rgba(232,195,158,.38); box-shadow: 0 12px 30px rgba(28,18,23,.22); }
+    .hero { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; gap: 1.6rem; padding: 1.9rem 2rem; border-radius: 22px; margin-bottom: 1.8rem; background: var(--festive-pattern-dark), var(--velvet-grad); border: 1px solid rgba(232,195,158,.38); box-shadow: 0 12px 30px rgba(28,18,23,.22); }
     .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--gold-line); }
     .logo-ring { display: inline-flex; padding: 3px; border-radius: 50%; background: var(--ring-grad); box-shadow: 0 0 22px rgba(244,143,177,.28), 0 6px 16px rgba(0,0,0,.35); }
     .brand-logo, .brand-badge { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; display: block; }

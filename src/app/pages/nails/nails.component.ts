@@ -36,7 +36,7 @@ import { GalleryItem } from '../../gallery/gallery-carousel.component';
       position: relative; overflow: hidden;
       display: flex; flex-wrap: wrap; align-items: center; gap: 1.6rem;
       padding: 1.9rem 2rem; border-radius: 22px; margin-bottom: 1.8rem;
-      background: var(--velvet-grad);
+      background: var(--festive-pattern-dark), var(--velvet-grad);
       border: 1px solid rgba(232, 195, 158, .38);
       box-shadow: 0 12px 30px rgba(28, 18, 23, .22);
     }
