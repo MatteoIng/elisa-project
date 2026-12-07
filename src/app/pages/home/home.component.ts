@@ -86,14 +86,14 @@ export class HomeComponent {
 
   // Card di esempio: sostituisci titolo, descrizione e immagine (file in /public, es. '/card1.jpg').
   showcase = [
-    { title: 'Nail Art & Unghie', description: 'Trattamenti e nail art personalizzate, curate in ogni minimo dettaglio per valorizzare il tuo stile.', image: '', link: '/unghie' },
     { title: this.randomBag.modelTitle, description: this.randomBag.modelDescription, image: this.randomBag.src, link: '/borse' },
     {
       title: this.randomDecoration?.modelTitle ?? 'Decorazioni',
       description: this.randomDecoration?.modelDescription ?? 'Creazioni e decorazioni fatte a mano, curate in ogni dettaglio per ogni occasione.',
       image: this.randomDecoration?.src ?? '',
       link: '/decorazioni'
-    }
+    },
+    { title: 'Nail Art & Unghie', description: 'Trattamenti e nail art personalizzate, curate in ogni minimo dettaglio per valorizzare il tuo stile.', image: '', link: '/unghie' }
   ];
 
   // Sfondo della sezione "Benvenuta da Elisa": colore, gradiente o immagine.

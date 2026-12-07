@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ReviewFormComponent } from '../../reviews/review-form.component';
 import { ReviewListComponent } from '../../reviews/review-list.component';
-import { GalleryCarouselComponent, GalleryItem } from '../../gallery/gallery-carousel.component';
+import { GalleryItem } from '../../gallery/gallery-carousel.component';
 
 @Component({
-  imports: [ReviewListComponent, ReviewFormComponent, GalleryCarouselComponent],
+  imports: [ReviewListComponent, ReviewFormComponent],
   selector: 'app-nails',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -22,7 +22,7 @@ import { GalleryCarouselComponent, GalleryItem } from '../../gallery/gallery-car
         </div>
       </header>
 
-      <app-gallery-carousel [items]="works" />
+      <!-- <app-gallery-carousel [items]="works" />-->
 
       <div class="reviews-layout">
         <app-review-list category="unghie" />
