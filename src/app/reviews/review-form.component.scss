@@ -1,24 +1,37 @@
 .form {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 1rem;
   max-width: 500px;
   margin: 2rem auto;
-  padding: 1.5rem;
-  border: 1px solid #f0dfe4;
-  border-radius: 16px;
-  background: #fff;
+  padding: 1.55rem;
+  border: 1px solid var(--ivory-border);
+  border-radius: 18px;
+  background: var(--ivory-surface);
+  box-shadow: 0 8px 24px rgba(39, 28, 33, .07);
   text-align: left;
   animation: form-wobble 1s ease-in-out .3s 1 both;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gold-line);
+  }
 }
 
 @keyframes form-wobble {
   0%   { transform: rotate(0); }
-  15%  { transform: rotate(-4deg); }
-  30%  { transform: rotate(3.5deg); }
-  45%  { transform: rotate(-2.5deg); }
-  60%  { transform: rotate(1.5deg); }
-  75%  { transform: rotate(-.7deg); }
+  15%  { transform: rotate(-3deg); }
+  30%  { transform: rotate(2.5deg); }
+  45%  { transform: rotate(-1.8deg); }
+  60%  { transform: rotate(1deg); }
+  75%  { transform: rotate(-.5deg); }
   100% { transform: rotate(0); }
 }
 
@@ -26,29 +39,45 @@
   .form { animation: none; }
 }
 
-h3 { margin: 0; }
+h3 {
+  margin: 0;
+  color: var(--velvet);
+  font-size: 1.25rem;
+}
 
 label {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-  font-size: 0.9rem;
+  gap: .35rem;
+  font-size: .9rem;
+  color: var(--text-main);
+  font-weight: 500;
 }
 
 input, select, textarea {
-  padding: 0.6rem;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  padding: .62rem .75rem;
+  border: 1px solid #dfd0d4;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text-main);
   font: inherit;
+  font-weight: 400;
+  transition: border-color .2s ease, box-shadow .2s ease;
+
+  &:focus {
+    outline: none;
+    border-color: #d4a373;
+    box-shadow: 0 0 0 3px rgba(232, 195, 158, .25);
+  }
 }
 
 .stars { display: flex; }
 
 .star {
   position: relative;
-  font-size: 1.8rem;
+  font-size: 1.85rem;
   line-height: 1;
-  background: linear-gradient(90deg, #f5a623 var(--p), #ccc var(--p));
+  background: linear-gradient(90deg, #d99b4e var(--p), #dfd5d8 var(--p));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -68,26 +97,38 @@ input, select, textarea {
 }
 
 .send {
-  padding: 0.7rem;
-  border: 0;
+  padding: .75rem 1.2rem;
+  border: 1px solid rgba(232, 195, 158, .55);
   border-radius: 999px;
-  background: #c2185b;
-  color: #fff;
+  background: var(--velvet-grad);
+  color: #fff5f8;
   font: inherit;
+  font-weight: 600;
+  letter-spacing: .02em;
   cursor: pointer;
-  &:disabled { opacity: 0.5; cursor: not-allowed; }
+  box-shadow: 0 6px 16px rgba(35, 25, 29, .22);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    border-color: #f48fb1;
+    box-shadow: 0 8px 20px rgba(35, 25, 29, .28), 0 0 14px rgba(244, 143, 177, .3);
+  }
+  &:disabled { opacity: .5; cursor: not-allowed; }
 }
 
-.warn { color: #8a6d3b; background: #fcf8e3; padding: 0.5rem; border-radius: 8px; margin: 0; }
-.ok { color: #2e7d32; margin: 0; }
+.warn { color: #8a6d3b; background: #fcf8e3; padding: .5rem; border-radius: 8px; margin: 0; }
+.ok { color: #2e7d32; margin: 0; font-weight: 500; }
 .err { color: #c62828; margin: 0; }
 
-.count { display: block; text-align: right; color: #888; margin-top: -.3rem; }
+.count { display: block; text-align: right; color: #8c7079; margin-top: -.3rem; }
 
 .photo-actions {
   display: flex;
   flex-direction: column;
   gap: .5rem;
+  font-size: .9rem;
+  font-weight: 500;
 }
 
 .photo-buttons {
@@ -96,11 +137,18 @@ input, select, textarea {
   gap: .5rem;
 
   button {
-    padding: .5rem .9rem;
-    border: 1px solid #f0dfe4;
+    padding: .5rem .95rem;
+    border: 1px solid #e2cbd1;
     border-radius: 999px;
-    background: #fce4ec;
-    color: #c2185b;
+    background: #faf1f3;
+    color: var(--velvet);
+    font-weight: 500;
     cursor: pointer;
+    transition: background .2s ease, border-color .2s ease;
+
+    &:hover {
+      background: #f4e4e8;
+      border-color: #d4a373;
+    }
   }
 }

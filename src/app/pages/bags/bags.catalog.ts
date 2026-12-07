@@ -40,7 +40,12 @@ const BAG_GROUPS_RAW: RawBagGroup[] = [
       'PHOTO-2026-12-03-15-12-10 10-CLUTCH.jpg',
       'PHOTO-2026-12-03-15-12-11 2-CLUTCH.jpg',
       'PHOTO-2026-12-03-15-12-11 3-CLUTCH.jpg',
-      'PHOTO-2026-12-03-15-15-01 4-CLUTCH.jpg'
+      'PHOTO-2026-12-03-15-15-01 4-CLUTCH.jpg',
+      'PHOTO-2026-12-03-15-16-05-CLUTCH.jpg',
+      'PHOTO-2026-12-03-15-16-05 2-CLUTCH.jpg',
+      'PHOTO-2026-12-03-15-16-06 2-CLUTCH.jpg',
+      'PHOTO-2026-12-03-15-16-06 3-CLUTCH.jpg',
+      'PHOTO-2026-12-03-15-16-06 5-CLUTCH.jpg'
     ]
   },
   {
@@ -90,7 +95,9 @@ const BAG_GROUPS_RAW: RawBagGroup[] = [
       'PHOTO-2026-12-03-15-12-11 4.jpg',
       'PHOTO-2026-12-03-15-15-01.jpg',
       'PHOTO-2026-12-03-15-15-01 2.jpg',
-      'PHOTO-2026-12-03-15-15-01 3.jpg'
+      'PHOTO-2026-12-03-15-15-01 3.jpg',
+      'PHOTO-2026-12-03-15-16-06.jpg',
+      'PHOTO-2026-12-03-15-16-06 4.jpg'
     ]
   }
 ];

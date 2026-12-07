@@ -1,4 +1,4 @@
-import { Component, HostListener, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, signal } from '@angular/core';
 import { ReviewFormComponent } from '../../reviews/review-form.component';
 import { ReviewListComponent } from '../../reviews/review-list.component';
 import { GalleryCarouselComponent } from '../../gallery/gallery-carousel.component';
@@ -7,10 +7,13 @@ import { buildBagCatalog } from './bags.catalog';
 @Component({
   imports: [ReviewListComponent, ReviewFormComponent, GalleryCarouselComponent],
   selector: 'app-bags',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="page">
       <header class="hero">
-        <img class="brand-logo" src="/logo-borse.jpg" alt="Bag Tales logo" />
+        <span class="logo-ring">
+          <img class="brand-logo" src="/logo-borse.jpg" alt="Bag Tales logo" />
+        </span>
         <div class="hero-text">
           <h1>Borse</h1>
           <p>Creazioni artigianali uniche, curate in ogni dettaglio. Sfoglia la galleria e scopri tutte le borse del catalogo.</p>
@@ -23,14 +26,14 @@ import { buildBagCatalog } from './bags.catalog';
       <app-gallery-carousel heading="In evidenza" [items]="works" />
 
       <section class="catalog">
-        <h2>Catalogo completo ({{ works.length }})</h2>
+        <h2>Catalogo completo <span>({{ works.length }})</span></h2>
         @for (group of groups; track group.id) {
           <div class="group">
             <h3>{{ group.label }} <span>({{ group.items.length }})</span></h3>
             <div class="catalog-grid">
               @for (item of group.items; track item.src) {
                 <button class="card" type="button" (click)="openLightbox(item.index)" [attr.aria-label]="'Apri ' + item.title">
-                  <img [src]="item.src" [alt]="item.title" loading="lazy" />
+                  <img [src]="item.src" [alt]="item.title" loading="lazy" decoding="async" />
                   <span class="caption">{{ item.title }}</span>
                 </button>
               }
@@ -46,7 +49,7 @@ import { buildBagCatalog } from './bags.catalog';
     </section>
 
     @if (activeIndex() !== null) {
-      <div class="lightbox" (click)="closeLightbox()" role="dialog" aria-modal="true">
+      <div class="catalog-lightbox" (click)="closeLightbox()" role="dialog" aria-modal="true">
         <button class="lb-close" type="button" (click)="closeLightbox()" aria-label="Chiudi">×</button>
         <button class="lb-nav lb-prev" type="button" (click)="stepLightbox(-1, $event)" aria-label="Precedente">‹</button>
         <figure class="lb-content" (click)="$event.stopPropagation()">
@@ -59,72 +62,29 @@ import { buildBagCatalog } from './bags.catalog';
   `,
   styles: `
     .page { max-width: 1500px; margin: 0 auto; padding: 2.5rem 1rem 3rem; }
-    .hero {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem;
-      padding: 1.75rem; border-radius: 20px; margin-bottom: 1.5rem;
-      background: linear-gradient(135deg, #fce4ec, #fff); border: 1px solid #f0dfe4;
-      box-shadow: 0 6px 20px rgba(194, 24, 91, .08);
-    }
-    .brand-logo {
-      width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
-      border: 3px solid #fff; box-shadow: 0 4px 14px rgba(194, 24, 91, .2);
-    }
+    .hero { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; gap: 1.6rem; padding: 1.9rem 2rem; border-radius: 22px; margin-bottom: 1.8rem; background: var(--velvet-grad); border: 1px solid rgba(232,195,158,.38); box-shadow: 0 12px 30px rgba(28,18,23,.22); }
+    .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--gold-line); }
+    .logo-ring { display: inline-flex; padding: 3px; border-radius: 50%; background: var(--ring-grad); box-shadow: 0 0 22px rgba(244,143,177,.28), 0 6px 16px rgba(0,0,0,.35); }
+    .brand-logo { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; background: #fff; display: block; }
     .hero-text { flex: 1 1 260px; }
-    .hero-text h1 { margin: 0 0 .4rem; color: #c2185b; font-size: 2rem; }
-    .hero-text p { margin: 0 0 1rem; color: #555; line-height: 1.5; max-width: 640px; }
-    .ig {
-      display: inline-block; padding: .6rem 1.2rem; border-radius: 999px;
-      background: #c2185b; color: #fff; text-decoration: none; font-weight: 500;
-    }
-    .ig:hover { opacity: .9; }
-
-    .catalog { margin: 2rem auto; }
-    .catalog h2 { text-align: center; color: #c2185b; margin: 0 0 1.1rem; }
-    .group { margin-bottom: 1.4rem; }
-    .group h3 {
-      margin: 0 0 .65rem; color: #c2185b; font-size: 1.05rem;
-      padding-bottom: .3rem; border-bottom: 1px solid #f0dfe4;
-    }
-    .group h3 span { color: #888; font-weight: 400; font-size: .9rem; }
-    .catalog-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: .75rem;
-      padding: .25rem;
-    }
-    .card {
-      position: relative; padding: 0; border: 2px solid #fff; border-radius: 12px;
-      overflow: hidden; background: #fff; cursor: pointer; aspect-ratio: 1 / 1;
-      box-shadow: 0 4px 12px rgba(194, 24, 91, .14); transition: transform .2s, box-shadow .2s;
-    }
+    .hero-text h1 { margin: 0 0 .45rem; color: #fff5f8; font-size: 2rem; letter-spacing: .02em; }
+    .hero-text p { margin: 0 0 1.15rem; color: rgba(248,236,240,.8); line-height: 1.55; max-width: 660px; }
+    .ig { display: inline-block; padding: .62rem 1.3rem; border-radius: 999px; background: linear-gradient(135deg, rgba(232,195,158,.2), rgba(244,143,177,.22)); border: 1px solid rgba(232,195,158,.65); color: #fff6f8; text-decoration: none; font-weight: 500; letter-spacing: .02em; transition: background .25s ease, box-shadow .25s ease, transform .2s ease; }
+    .ig:hover { background: linear-gradient(135deg, rgba(232,195,158,.32), rgba(244,143,177,.35)); box-shadow: 0 0 16px rgba(244,143,177,.38); transform: translateY(-1px); }
+    .catalog { margin: 2.2rem auto; }
+    .catalog h2 { text-align: center; color: var(--velvet); margin: 0 0 1.3rem; font-size: 1.55rem; }
+    .catalog h2 span { color: #8c7079; font-weight: 400; font-size: 1.15rem; }
+    .group { margin-bottom: 1.6rem; content-visibility: auto; contain-intrinsic-size: auto 280px; }
+    .group h3 { margin: 0 0 .75rem; color: var(--velvet); font-size: 1.08rem; padding-bottom: .38rem; border-bottom: 1px solid transparent; border-image: linear-gradient(90deg, #d4a373, #f48fb1 35%, transparent 85%) 1; }
+    .group h3 span { color: #8c7079; font-weight: 400; font-size: .9rem; }
+    .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: .8rem; padding: .25rem; }
+    .card { position: relative; padding: 0; border: 2px solid #fffdf9; border-radius: 13px; overflow: hidden; background: var(--ivory-surface); cursor: pointer; aspect-ratio: 1 / 1; box-shadow: 0 5px 14px rgba(39,28,33,.14); transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; backface-visibility: hidden; }
     .card:nth-child(odd) { transform: rotate(-2.2deg); }
     .card:nth-child(even) { transform: rotate(2deg); }
     .card:nth-child(3n) { transform: rotate(-1deg); }
-    .card:hover {
-      transform: rotate(0deg) scale(1.06); z-index: 2;
-      box-shadow: 0 10px 22px rgba(194, 24, 91, .25);
-    }
+    .card:hover { transform: rotate(0deg) scale(1.06); z-index: 2; border-color: #e8c39e; box-shadow: 0 12px 24px rgba(35,25,29,.26); }
     .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .caption {
-      position: absolute; left: 0; right: 0; bottom: 0; padding: .35rem .5rem;
-      background: linear-gradient(transparent, rgba(0, 0, 0, .65)); color: #fff;
-      font-size: .75rem; text-align: left;
-    }
-
-    .lightbox {
-      position: fixed; inset: 0; z-index: 1000; background: rgba(0, 0, 0, .82);
-      display: flex; align-items: center; justify-content: center; padding: 1.5rem;
-    }
-    .lb-content { margin: 0; max-width: min(90vw, 820px); max-height: 88vh; text-align: center; }
-    .lb-content img { max-width: 100%; max-height: 78vh; border-radius: 14px; display: block; margin: 0 auto; }
-    .lb-content figcaption { color: #fff; margin-top: .75rem; font-size: .95rem; }
-    .lb-close, .lb-nav {
-      position: fixed; border: 0; border-radius: 50%; cursor: pointer;
-      background: rgba(255, 255, 255, .92); color: #c2185b;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .lb-close { top: 1rem; right: 1rem; width: 42px; height: 42px; font-size: 1.6rem; }
-    .lb-nav { top: 50%; transform: translateY(-50%); width: 44px; height: 44px; font-size: 1.8rem; }
-    .lb-prev { left: 1rem; }
-    .lb-next { right: 1rem; }
+    .caption { position: absolute; left: 0; right: 0; bottom: 0; padding: .38rem .55rem; background: linear-gradient(transparent, rgba(28,18,23,.82)); color: #fff6f8; font-size: .75rem; text-align: left; letter-spacing: .02em; }
   `
 })
 export class BagsComponent {

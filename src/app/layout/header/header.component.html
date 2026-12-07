@@ -1,10 +1,17 @@
 <header class="header">
-  <a routerLink="/" class="logo"><img [src]="brand.logo()" alt="Elisa Nails" /></a>
-  <nav>
-    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
-    <a routerLink="/unghie" routerLinkActive="active">Nails</a>
-    <a routerLink="/borse" routerLinkActive="active">Bag Tales</a>
-    <a routerLink="/chi-sono" routerLinkActive="active">Chi sono</a>
-  </nav>
+  <div class="header-inner">
+    <nav aria-label="Menu principale">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"><span>Home</span></a>
+      <a routerLink="/unghie" routerLinkActive="active"><span>Nails</span></a>
+      <a routerLink="/borse" routerLinkActive="active"><span>Bag Tales</span></a>
+      <a routerLink="/decorazioni" routerLinkActive="active"><span>Decorazioni</span></a>
+      <a routerLink="/chi-sono" routerLinkActive="active"><span>Chi sono</span></a>
+    </nav>
+    <a routerLink="/" class="logo" aria-label="Torna alla Home">
+      <span class="logo-ring">
+        <img [src]="brand.logo()" alt="Elisa" />
+      </span>
+    </a>
+  </div>
   <span class="cat-track" aria-hidden="true"><span class="cat"><span class="cat-body">🐈</span></span></span>
 </header>

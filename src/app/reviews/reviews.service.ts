@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, from, map, throwError } from 'rxjs';
 import { SupabaseService } from '../supabase.service';
 
-export type ReviewCategory = 'unghie' | 'borse';
+export type ReviewCategory = 'unghie' | 'borse' | 'decorazioni';
 
 export interface Review {
   name: string;
@@ -94,7 +94,8 @@ export class ReviewsService {
     const name = clean(review.name, 50);
     const text = clean(review.text, 200);
     const rating = Math.min(5, Math.max(1, Number(review.rating) || 5));
-    const category: ReviewCategory = review.category === 'borse' ? 'borse' : 'unghie';
+    const validCategories: ReviewCategory[] = ['unghie', 'borse', 'decorazioni'];
+    const category: ReviewCategory = validCategories.includes(review.category) ? review.category : 'unghie';
     if (!name || !text || forbiddenChars(name + text).length) return throwError(() => new Error('Campi non validi'));
     return from(
       (async () => {
