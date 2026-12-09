@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, from, map, throwError } from 'rxjs';
 import { SupabaseService } from '../supabase.service';
 
-export type ReviewCategory = 'unghie' | 'borse' | 'decorazioni';
+export type ReviewCategory = 'unghie' | 'borse' | 'creazioni';
 
 export interface Review {
   name: string;
@@ -20,7 +20,7 @@ export const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
 const ALLOWED_TYPES: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
 
 /** Caratteri non ammessi in nome e recensione (anti XSS/injection). */
-const FORBIDDEN = /[<>?=;:$%{}\[\]\\`|^~#&*+\/@"]/g;
+const FORBIDDEN = /[<>?=;:$%{}[\]\\`|^~#&*+/@"]/g;
 
 /** Restituisce i caratteri vietati presenti nel testo (senza duplicati). */
 export function forbiddenChars(s: string): string[] {
@@ -56,8 +56,8 @@ export async function compressImage(file: File, maxSide = 1600): Promise<File> {
 
 @Injectable({ providedIn: 'root' })
 export class ReviewsService {
-  private supabaseService = inject(SupabaseService);
-  private supabase = this.supabaseService.client;
+  private readonly supabaseService = inject(SupabaseService);
+  private readonly supabase = this.supabaseService.client;
 
   readonly configured = true;
 
@@ -73,7 +73,7 @@ export class ReviewsService {
 
   /** Estrae il path nel bucket (supporta anche i vecchi URL pubblici salvati). */
   private toPath(value: string): string {
-    const m = value.match(/\/recensioni\/([^?]+)/);
+    const m = new RegExp(/\/recensioni\/([^?]+)/).exec(value);
     return m ? decodeURIComponent(m[1]) : value;
   }
 
@@ -94,7 +94,7 @@ export class ReviewsService {
     const name = clean(review.name, 50);
     const text = clean(review.text, 200);
     const rating = Math.min(5, Math.max(1, Number(review.rating) || 5));
-    const validCategories: ReviewCategory[] = ['unghie', 'borse', 'decorazioni'];
+    const validCategories: ReviewCategory[] = ['unghie', 'borse', 'creazioni'];
     const category: ReviewCategory = validCategories.includes(review.category) ? review.category : 'unghie';
     if (!name || !text || forbiddenChars(name + text).length) return throwError(() => new Error('Campi non validi'));
     return from(
@@ -118,7 +118,11 @@ export class ReviewsService {
     return from((async () => {
       await this.supabaseService.ensureSession();
       let query = this.supabase.from(TABLE).select('*').order('created_at', { ascending: false });
-      if (category) query = query.ilike('tipologia', category);
+      if (category === 'creazioni') {
+        query = query.or('tipologia.ilike.creazioni,tipologia.ilike.decorazioni');
+      } else if (category) {
+        query = query.ilike('tipologia', category);
+      }
       const { data, error } = await query;
       if (error) throw error;
       const rows = data ?? [];
@@ -126,14 +130,17 @@ export class ReviewsService {
       return rows.map(r => ({ ...r, foto_url: r.foto_url ? signed.get(this.toPath(r.foto_url)) ?? null : null }));
     })()).pipe(
       map(rows =>
-        rows.map(r => ({
-          name: r.nome_utente,
-          rating: Number(r.rate),
-          text: r.recensione,
-          category: String(r.tipologia).toLowerCase() as ReviewCategory,
-          date: r.created_at,
-          photoUrl: r.foto_url ?? null
-        }))
+        rows.map(r => {
+          const rawCategory = String(r.tipologia).toLowerCase();
+          return {
+            name: r.nome_utente,
+            rating: Number(r.rate),
+            text: r.recensione,
+            category: (rawCategory === 'decorazioni' ? 'creazioni' : rawCategory) as ReviewCategory,
+            date: r.created_at,
+            photoUrl: r.foto_url ?? null
+          };
+        })
       )
     );
   }

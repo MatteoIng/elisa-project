@@ -41,7 +41,11 @@ const DECORATION_GROUPS_RAW: RawDecorationGroup[] = [
       'PHOTO-2026-12-07-12-23-23 6.jpg',
       'PHOTO-2026-12-07-12-23-24.jpg',
       'PHOTO-2026-12-07-12-25-18 2.jpg',
-      'PHOTO-2026-12-07-12-25-18 3.jpg'
+      'PHOTO-2026-12-07-12-25-18 3.jpg',
+      'PHOTO-2026-12-07-12-27-07.jpg',
+      'PHOTO-2026-12-07-12-27-07 2.jpg',
+      'PHOTO-2026-12-07-12-27-07 3.jpg',
+      'PHOTO-2026-12-07-12-27-08 2.jpg'
     ]
   },
   {
@@ -63,7 +67,9 @@ const DECORATION_GROUPS_RAW: RawDecorationGroup[] = [
     cardTitle: 'Fuoriporta & Decorazioni',
     cardDescription: 'Fuoriporta di benvenuto e decorazioni per la casa lavorate a mano in ogni dettaglio.',
     files: [
-      'PHOTO-2026-12-07-12-25-18.jpg'
+      'PHOTO-2026-12-07-12-25-18.jpg',
+      'PHOTO-2026-12-07-12-27-08.jpg',
+      'PHOTO-2026-12-07-12-27-08 3.jpg'
     ]
   }
 ];

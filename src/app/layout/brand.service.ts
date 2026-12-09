@@ -3,8 +3,8 @@ import { NavigationEnd, Router } from '@angular/router';
 
 @Injectable({ providedIn: 'root' })
 export class BrandService {
-  private router = inject(Router);
-  private url = signal(this.router.url);
+  private readonly router = inject(Router);
+  private readonly url = signal(this.router.url);
 
   constructor() {
     this.router.events.subscribe(e => {
@@ -12,8 +12,24 @@ export class BrandService {
     });
   }
 
-  /** Logo in base alla sezione: borse -> logo-borse, altrimenti logo-nails. */
-  logo = computed(() =>
-    this.url().startsWith('/borse') ? '/logo-borse.jpg' : '/logo-nails.jpg'
-  );
+  /**
+   * Logo in base alla sezione:
+   * - unghie (nails) -> logo-nails
+   * - borse (bag) e creazioni -> logo-borse
+   * - home e chi-sono -> logo-principale
+   */
+  logo = computed(() => {
+    const currentUrl = this.url();
+    if (currentUrl.startsWith('/unghie')) {
+      return '/logo-nails.jpg';
+    }
+    if (
+      currentUrl.startsWith('/borse') ||
+      currentUrl.startsWith('/creazioni') ||
+      currentUrl.startsWith('/decorazioni')
+    ) {
+      return '/logo-borse.jpg';
+    }
+    return '/logo-principale.jpg';
+  });
 }

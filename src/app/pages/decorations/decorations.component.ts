@@ -13,13 +13,13 @@ import { buildDecorationCatalog } from './decorations.catalog';
       <header class="hero">
         <span class="logo-ring">
           @if (logo) {
-            <img class="brand-logo" [src]="logo" alt="Decorazioni logo" />
+            <img class="brand-logo" [src]="logo" alt="Creazioni logo" />
           } @else {
             <span class="brand-badge" aria-hidden="true">✨</span>
           }
         </span>
         <div class="hero-text">
-          <h1>Decorazioni</h1>
+          <h1>Creazioni</h1>
           <p>Creazioni e decorazioni fatte a mano, curate in ogni dettaglio per rendere speciale ogni ambiente e occasione.</p>
           <a class="ig" href="https://www.instagram.com/elisacaccianini_/" target="_blank" rel="noopener">
             Seguici su Instagram &#64;elisacaccianini_
@@ -49,8 +49,8 @@ import { buildDecorationCatalog } from './decorations.catalog';
       }
 
       <div class="reviews-layout">
-        <app-review-list category="decorazioni" />
-        <app-review-form category="decorazioni" />
+        <app-review-list category="creazioni" />
+        <app-review-form category="creazioni" />
       </div>
     </section>
 
@@ -96,7 +96,7 @@ import { buildDecorationCatalog } from './decorations.catalog';
 })
 export class DecorationsComponent {
   // Opzionale: inserisci un logo in /public (es. '/logo-decorazioni.jpg')
-  readonly logo = '';
+  readonly logo = '/logo-borse.jpg';
 
   private readonly catalog = buildDecorationCatalog();
   readonly groups = this.catalog.groups;

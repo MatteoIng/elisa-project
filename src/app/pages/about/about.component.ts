@@ -81,7 +81,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 })
 export class AboutComponent {
   // Foto: metti il file in /public (es. /public/chi-sono.jpg) e scrivi '/chi-sono.jpg'. Vuoto = segnaposto.
-  photo = '';
+  photo = '/logo-principale.jpg';
   title = 'Chi sono';
   description = 'Ciao, mi chiamo Elisa Caccianini e vengo da Lariano, nel cuore dei castelli romani, in provincia di Roma. Determinazione, creatività e passione' +
       ' sono ciò che mi rappresenta. Sono una ragazza che non si arrende mai, sempre pronta a mettersi in gioco e a creare qualcosa di nuovo.' +

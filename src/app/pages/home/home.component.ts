@@ -88,10 +88,10 @@ export class HomeComponent {
   showcase = [
     { title: this.randomBag.modelTitle, description: this.randomBag.modelDescription, image: this.randomBag.src, link: '/borse' },
     {
-      title: this.randomDecoration?.modelTitle ?? 'Decorazioni',
+      title: this.randomDecoration?.modelTitle ?? 'Creazioni',
       description: this.randomDecoration?.modelDescription ?? 'Creazioni e decorazioni fatte a mano, curate in ogni dettaglio per ogni occasione.',
       image: this.randomDecoration?.src ?? '',
-      link: '/decorazioni'
+      link: '/creazioni'
     },
     { title: 'Nail Art & Unghie', description: 'Trattamenti e nail art personalizzate, curate in ogni minimo dettaglio per valorizzare il tuo stile.', image: '', link: '/unghie' }
   ];

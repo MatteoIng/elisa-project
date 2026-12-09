@@ -9,7 +9,8 @@ export const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'unghie', component: NailsComponent },
   { path: 'borse', component: BagsComponent },
-  { path: 'decorazioni', component: DecorationsComponent },
+  { path: 'creazioni', component: DecorationsComponent },
+  { path: 'decorazioni', redirectTo: 'creazioni', pathMatch: 'full' },
   { path: 'chi-sono', component: AboutComponent },
   { path: '**', redirectTo: '' }
 ];
