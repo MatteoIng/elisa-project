@@ -63,7 +63,6 @@ export class ReviewFormComponent {
   emptyFields(): string[] {
     const missing: string[] = [];
     if (!this.name.trim()) missing.push('Nome');
-    if (!this.text.trim()) missing.push('Recensione');
     return missing;
   }
 

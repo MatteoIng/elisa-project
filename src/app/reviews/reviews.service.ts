@@ -96,7 +96,7 @@ export class ReviewsService {
     const rating = Math.min(5, Math.max(1, Number(review.rating) || 5));
     const validCategories: ReviewCategory[] = ['unghie', 'borse', 'creazioni'];
     const category: ReviewCategory = validCategories.includes(review.category) ? review.category : 'unghie';
-    if (!name || !text || forbiddenChars(name + text).length) return throwError(() => new Error('Campi non validi'));
+    if (!name || forbiddenChars(name + text).length) return throwError(() => new Error('Campi non validi'));
     return from(
       (async () => {
         await this.supabaseService.ensureSession();
@@ -135,7 +135,7 @@ export class ReviewsService {
           return {
             name: r.nome_utente,
             rating: Number(r.rate),
-            text: r.recensione,
+            text: r.recensione ?? '',
             category: (rawCategory === 'decorazioni' ? 'creazioni' : rawCategory) as ReviewCategory,
             date: r.created_at,
             photoUrl: r.foto_url ?? null

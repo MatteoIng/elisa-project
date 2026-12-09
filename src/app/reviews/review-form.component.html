@@ -32,7 +32,7 @@
   </div>
 
   <label>
-    Recensione
+    Recensione (facoltativa)
     <textarea name="text" [(ngModel)]="text" rows="4" maxlength="200"></textarea>
   </label>
 
@@ -62,7 +62,7 @@
   }
 
   @if (showEmpty() && emptyFields().length) {
-    <p class="err">Compila tutti i campi: {{ emptyFields().join(', ') }} non può essere vuoto.</p>
+    <p class="err">Compila tutti i campi obbligatori: {{ emptyFields().join(', ') }} non può essere vuoto.</p>
   }
 
   @if (badChars()) {

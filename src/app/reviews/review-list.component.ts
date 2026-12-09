@@ -19,14 +19,18 @@ import { Review, ReviewCategory, ReviewsService } from './reviews.service';
               <span class="tag">{{ r.category }}</span>
             }
           </div>
-          <div class="body">
-            <p>{{ r.text }}</p>
-            @if (r.photoUrl) {
-              <div class="photo-wrap">
-                <img class="photo" [src]="r.photoUrl" alt="Foto della recensione" loading="lazy" decoding="async" (click)="zoomed.set(r.photoUrl)" />
-              </div>
-            }
-          </div>
+          @if (r.text || r.photoUrl) {
+            <div class="body">
+              @if (r.text) {
+                <p>{{ r.text }}</p>
+              }
+              @if (r.photoUrl) {
+                <div class="photo-wrap">
+                  <img class="photo" [src]="r.photoUrl" alt="Foto della recensione" loading="lazy" decoding="async" (click)="zoomed.set(r.photoUrl)" />
+                </div>
+              }
+            </div>
+          }
         </article>
       }
     </section>
