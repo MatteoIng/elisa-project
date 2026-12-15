@@ -45,7 +45,24 @@ const DECORATION_GROUPS_RAW: RawDecorationGroup[] = [
       'PHOTO-2026-12-07-12-27-07.jpg',
       'PHOTO-2026-12-07-12-27-07 2.jpg',
       'PHOTO-2026-12-07-12-27-07 3.jpg',
-      'PHOTO-2026-12-07-12-27-08 2.jpg'
+      'PHOTO-2026-12-07-12-27-08 2.jpg',
+      'PHOTO-2026-12-14-09-53-24.jpg',
+      'PHOTO-2026-12-14-09-53-24 2.jpg',
+      'PHOTO-2026-12-14-09-53-25.jpg',
+      'PHOTO-2026-12-14-09-53-25 2.jpg',
+      'PHOTO-2026-12-14-09-53-25 4.jpg',
+      'PHOTO-2026-12-14-09-53-25 5.jpg',
+      'PHOTO-2026-12-14-09-53-25 6.jpg'
+    ]
+  },
+  {
+    id: 'palline-natale',
+    label: 'Palline di Natale',
+    prefix: 'Pallina',
+    cardTitle: 'Palline di Natale Personalizzate',
+    cardDescription: 'Palline natalizie personalizzate con foto e scritte, un ricordo unico da appendere all’albero.',
+    files: [
+      'PHOTO-2026-12-14-09-53-25 3.jpg'
     ]
   },
   {

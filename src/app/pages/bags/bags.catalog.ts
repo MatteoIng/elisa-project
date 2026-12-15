@@ -97,7 +97,8 @@ const BAG_GROUPS_RAW: RawBagGroup[] = [
       'PHOTO-2026-12-03-15-15-01 2.jpg',
       'PHOTO-2026-12-03-15-15-01 3.jpg',
       'PHOTO-2026-12-03-15-16-06.jpg',
-      'PHOTO-2026-12-03-15-16-06 4.jpg'
+      'PHOTO-2026-12-03-15-16-06 4.jpg',
+      'PHOTO-2026-12-14-09-53-24 3.jpg'
     ]
   }
 ];
